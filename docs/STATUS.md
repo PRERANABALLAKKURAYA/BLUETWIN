@@ -2,7 +2,8 @@
 ## Written (code exists, not yet run end to end)
 Backend API, PostGIS schema, ingestion scripts for 7 sources, feature builder, ML training with spatial and temporal validation,
 model serving with uncertainty bands, Neo4j seed and queries, RAG indexing and cited answering, scenario Monte Carlo,
-React app with 8 pages, Docker setup. Python files pass a syntax check. TypeScript has not been compiled.
+React app with 8 pages, Docker setup. Python files pass a syntax check. The frontend TypeScript/production build passes;
+the application and data pipeline have not been run end to end against real data.
 
 ## Needs you
 Run the pipeline (docs/RUNBOOK.md), create the Copernicus account, download GEBCO and WDPA, collect PDFs, set the LLM key.
