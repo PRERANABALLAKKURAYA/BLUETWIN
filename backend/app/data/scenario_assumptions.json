@@ -1,0 +1,24 @@
+{
+  "status": "QUALITATIVE ONLY",
+  "note": "No numeric effect sizes are applied. Local management does not change ocean temperature, so it cannot be shown as lowering the heat-stress chart. Effect sizes on recovery and resilience must come from published studies before any numbers are shown.",
+  "interventions": {
+    "mpa_expansion": {
+      "label": "Marine protected area expansion",
+      "can_do": "Reduces local pressures such as fishing and some pollution, which can help reefs recover after bleaching.",
+      "cannot_do": "Does not lower sea temperature, so it does not prevent heat-driven bleaching.",
+      "references_to_check": ["Edgar et al. 2014, Nature, global conservation outcomes of marine protected areas", "Hughes et al. 2017, Nature, global warming and recurrent mass bleaching"]
+    },
+    "fishing_restrictions": {
+      "label": "Fishing restrictions",
+      "can_do": "Protects grazing fish, which keep algae from overgrowing recovering corals.",
+      "cannot_do": "Does not stop heat stress. Benefits appear over years and depend on enforcement.",
+      "references_to_check": ["Hughes et al. 2003, Science, climate change, human impacts and the resilience of coral reefs"]
+    },
+    "coral_restoration": {
+      "label": "Coral restoration",
+      "can_do": "Can help rebuild small, targeted reef areas, for example with heat-tolerant stock.",
+      "cannot_do": "Operates at small scale and does not address regional warming.",
+      "references_to_check": ["Bostrom-Einarsson et al. 2020, Biological Conservation, coral restoration review"]
+    }
+  }
+}

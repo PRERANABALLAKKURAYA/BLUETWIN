@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+body { @apply bg-abyss text-slate-100 font-sans antialiased; background-image: radial-gradient(110% 70% at 70% 0%, #0b3a5e, #020b17 65%); background-attachment: fixed; }
+.glass { @apply rounded-2xl border border-cyan/20 bg-midnight/70 backdrop-blur-md; }
+.btn { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition; }
+.btn-main { @apply btn bg-gradient-to-br from-cyan to-teal text-abyss hover:-translate-y-0.5 hover:shadow-[0_10px_40px_-8px_rgba(79,216,238,.6)]; }
+.btn-ghost { @apply btn border border-cyan/25 bg-midnight/60 hover:bg-ocean/40; }
+.input { @apply rounded-lg border border-cyan/25 bg-abyss/60 px-3 py-2 text-sm outline-none focus:border-cyan; }

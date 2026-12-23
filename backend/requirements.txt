@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+neo4j>=5.19
+qdrant-client>=1.10
+sentence-transformers>=2.7
+anthropic>=0.40
+pandas>=2.2
+numpy>=1.26
+pyarrow>=15
+scikit-learn>=1.4
+xgboost>=2.0
+joblib>=1.3

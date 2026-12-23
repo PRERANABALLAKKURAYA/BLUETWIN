@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlueTwin AI · Biodiversity Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--abyss:#020b17;--cyan:#4fd8ee;--teal:#1fb5a6;--amber:#e7c45b;--red:#ee5a4f;--text:#e8f4fa;--muted:#9db9c8;--glass:rgba(6,25,46,.72);--line:rgba(120,200,225,.22);
+--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(110% 70% at 70% 0%,#0b3a5e,var(--abyss) 65%) fixed;color:var(--text);font-family:var(--sans);line-height:1.55}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(14px,4vw,48px);border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:env(safe-area-inset-top,0px);z-index:3}
+.brand{font-family:var(--serif);font-size:1.25rem;color:var(--text);text-decoration:none}.brand i{font-style:normal;color:var(--cyan)}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.92rem}.top nav a:hover,.top nav a.on{color:var(--text)}
+main{max-width:1240px;margin:0 auto;padding:36px clamp(14px,4vw,48px) 80px}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;margin:0 0 6px;line-height:1.05}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 22px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border:1px solid rgba(231,196,91,.45);background:rgba(231,196,91,.07);border-radius:14px;font-size:.9rem;margin-bottom:24px}
+.banner b{color:var(--amber);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{font:inherit;font-size:.92rem;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--text);cursor:pointer;transition:background .2s}
+.chip:hover{background:rgba(11,79,124,.5)}.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--cyan),var(--teal));color:#021521;border-color:transparent;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.kpi small{color:var(--muted);font-size:.85rem}
+.kpi .v{font-family:var(--serif);font-size:2.3rem;line-height:1.1;margin:4px 0}
+.kpi .d{font-size:.85rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.row.b{grid-template-columns:1fr 1fr}
+.card h2{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 2px}
+.card p.s{margin:0 0 14px;color:var(--muted);font-size:.85rem}
+.ch{position:relative;height:300px}
+.ch.sm{height:260px}
+.tag{font-size:.72rem;padding:2px 9px;border-radius:999px;border:1px solid rgba(231,196,91,.5);color:var(--amber);margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+@media (max-width:900px){.row,.row.b{grid-template-columns:1fr}.top nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="https://claude.ai/artifact/L374FPdqxQncLEDQsDJmLZ">Blue<i>Twin</i> AI</a>
+<nav><a href="https://claude.ai/artifact/RKyj4U4LcmqhYa5wLaPSY8">Explorer</a><a class="on" href="#top" aria-current="page">Analytics</a></nav></header>
+<main id="top">
+  <h1>Biodiversity Analytics</h1>
+  <p class="lead">Species richness, coral condition, temperature and pressure indicators for each reef region, with a 1990 to 2024 view.</p>
+  <div class="banner"><b>Synthetic data</b><span>Every figure on this page is a generated demonstration, shaped like real trends but not measured. It becomes real once OBIS, GBIF and Copernicus Marine are loaded through the backend.</span></div>
+  <div class="chips" id="chips" role="group" aria-label="Region"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="row">
+    <div class="card"><h2>Richness and warming<span class="tag">synthetic</span></h2><p class="s">Richness index (1990 = 100) against sea surface temperature anomaly</p><div class="ch"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h2>Pressures<span class="tag">synthetic</span></h2><p class="s">Relative pressure on this region, 0 to 100</p><div class="ch"><canvas id="c2"></canvas></div></div>
+  </div>
+  <div class="row b">
+    <div class="card"><h2>Hard coral cover by region, latest year<span class="tag">synthetic</span></h2><p class="s">Percent of reef surface</p><div class="ch sm"><canvas id="c3"></canvas></div></div>
+    <div class="card"><h2>Coral cover over time<span class="tag">synthetic</span></h2><p class="s">Dips mark the 1998, 2016 and 2020 warm-water years</p><div class="ch sm"><canvas id="c4"></canvas></div></div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+var REG=[
+{id:'ct',n:'Coral Triangle',rich:.20,sst:.026,c0:42,c1:28,p:[78,72,64,70,44]},
+{id:'gbr',n:'Great Barrier Reef',rich:.28,sst:.024,c0:36,c1:22,p:[82,40,52,48,30]},
+{id:'rs',n:'Red Sea',rich:.12,sst:.022,c0:40,c1:34,p:[55,50,38,56,22]},
+{id:'mar',n:'Mesoamerican Reef',rich:.34,sst:.027,c0:30,c1:17,p:[74,68,66,72,60]},
+{id:'mv',n:'Maldives',rich:.26,sst:.025,c0:44,c1:26,p:[80,58,34,50,24]}];
+var PN=['Heat stress','Fishing','Land pollution','Coastal development','Storm exposure'];
+var YRS=[];for(var y=1990;y<=2024;y++)YRS.push(y);
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var EV={1998:1,2016:1,2020:.6};
+REG.forEach(function(r,i){var g=rng(7+i*13);r.rI=[];r.sA=[];r.cc=[];
+  YRS.forEach(function(y,k){var e=EV[y]||0;
+    r.sA.push(+(r.sst*k+(g()-.5)*.22+e*.45).toFixed(2));
+    r.rI.push(+(100-r.rich*k-e*5-(k>0?g()*1.6:0)).toFixed(1));
+    r.cc.push(+(r.c0+(r.c1-r.c0)*k/34-e*4.5+(g()-.5)*1.2).toFixed(1))})});
+var cur=0;
+var TXT='#9db9c8',GR='rgba(120,200,225,.12)';
+Chart.defaults.color=TXT;Chart.defaults.font.family="'Manrope',system-ui,sans-serif";Chart.defaults.borderColor=GR;
+Chart.defaults.plugins.tooltip.backgroundColor='rgba(2,11,23,.95)';Chart.defaults.plugins.tooltip.borderColor='rgba(120,200,225,.3)';Chart.defaults.plugins.tooltip.borderWidth=1;
+var base={responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:12,usePointStyle:true}}}};
+function grad(ctx,c1,c2){var g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,c1);g.addColorStop(1,c2);return g}
+var c1=new Chart(document.getElementById('c1'),{type:'line',data:{labels:YRS,datasets:[
+ {label:'Richness index',data:[],borderColor:'#4fd8ee',backgroundColor:function(c){return grad(c.chart.ctx,'rgba(79,216,238,.35)','rgba(79,216,238,0)')},fill:true,tension:.3,pointRadius:0,pointHoverRadius:5,yAxisID:'y'},
+ {label:'SST anomaly (°C)',data:[],borderColor:'#e7c45b',tension:.3,pointRadius:0,pointHoverRadius:5,yAxisID:'y1'}]},
+ options:Object.assign({},base,{scales:{x:{ticks:{maxTicksLimit:8}},y:{title:{display:true,text:'Index'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'°C'}}}})});
+var c2=new Chart(document.getElementById('c2'),{type:'bar',data:{labels:PN,datasets:[{label:'Pressure',data:[],borderRadius:6,backgroundColor:['#ee5a4f','#e7c45b','#1fb5a6','#4fd8ee','#6c8fe8']}]},
+ options:Object.assign({},base,{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:0,max:100}}})});
+var c3=new Chart(document.getElementById('c3'),{type:'bar',data:{labels:REG.map(function(r){return r.n}),datasets:[{label:'Coral cover %',data:REG.map(function(r){return r.cc[34]}),borderRadius:8,backgroundColor:[]}]},
+ options:Object.assign({},base,{plugins:{legend:{display:false}},scales:{x:{ticks:{maxRotation:30,minRotation:0}},y:{min:0}}})});
+var c4=new Chart(document.getElementById('c4'),{type:'line',data:{labels:YRS,datasets:[{label:'Hard coral cover %',data:[],borderColor:'#1fb5a6',backgroundColor:function(c){return grad(c.chart.ctx,'rgba(31,181,166,.35)','rgba(31,181,166,0)')},fill:true,tension:.3,pointRadius:0,pointHoverRadius:5}]},
+ options:Object.assign({},base,{plugins:{legend:{display:false}},scales:{x:{ticks:{maxTicksLimit:8}},y:{min:0}}})});
+
+function lvl(a){return a<.5?['Low','#1fb5a6']:a<.8?['Elevated','#e7c45b']:['High','#ee5a4f']}
+function render(){var r=REG[cur],L=34;
+  c1.data.datasets[0].data=r.rI;c1.data.datasets[1].data=r.sA;c1.update();
+  c2.data.datasets[0].data=r.p;c2.update();
+  c4.data.datasets[0].data=r.cc;c4.update();
+  c3.data.datasets[0].backgroundColor=REG.map(function(_,i){return i===cur?'#4fd8ee':'rgba(79,216,238,.35)'});c3.update();
+  var a=r.sA[L],lv=lvl(a);
+  document.getElementById('kpis').innerHTML=
+   k('Richness index',r.rI[L].toFixed(0),(r.rI[L]-100).toFixed(0)+' vs 1990')+
+   k('Hard coral cover',r.cc[L].toFixed(0)+'%',(r.cc[L]-r.cc[0]).toFixed(0)+' points since 1990')+
+   k('SST anomaly','+'+a.toFixed(1)+' °C','vs 1990 baseline')+
+   '<div class="card kpi"><small>Ecological risk</small><div class="v" style="color:'+lv[1]+'">'+lv[0]+'</div><div class="d">from warming and cover loss</div></div>';
+  Array.prototype.forEach.call(document.getElementById('chips').children,function(b,i){b.setAttribute('aria-pressed',i===cur)})}
+function k(a,b,c){return'<div class="card kpi"><small>'+a+'</small><div class="v">'+b+'</div><div class="d">'+c+'</div></div>'}
+var ch=document.getElementById('chips');
+REG.forEach(function(r,i){var b=document.createElement('button');b.className='chip';b.textContent=r.n;b.setAttribute('aria-pressed','false');b.onclick=function(){cur=i;render()};ch.appendChild(b)});
+render();
+})();
+</script>
+</body>
+</html>

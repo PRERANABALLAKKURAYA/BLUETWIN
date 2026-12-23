@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlueTwin AI · Digital Twin Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--abyss:#020b17;--midnight:#06192e;--ocean:#0b4f7c;--cyan:#4fd8ee;--teal:#1fb5a6;--amber:#e7c45b;--red:#ee5a4f;
+--text:#e8f4fa;--muted:#9db9c8;--glass:rgba(6,25,46,.72);--line:rgba(120,200,225,.22);
+--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#0a2c4a,var(--abyss) 70%);color:var(--text);font-family:var(--sans);line-height:1.5}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{font-family:var(--serif);font-size:1.25rem;color:var(--text);text-decoration:none}.brand i{font-style:normal;color:var(--cyan)}
+.top span{color:var(--muted);font-size:.9rem}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;height:calc(100vh - 57px);min-height:560px}
+.panel{background:var(--glass);padding:20px;overflow:auto}
+.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:500;font-size:1.05rem;margin:0 0 10px}
+.grp{margin-bottom:22px}
+label.opt{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.93rem;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:var(--cyan)}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.tag{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:auto}
+.tag.syn{color:var(--amber);border-color:rgba(231,196,91,.5)}.tag.mod{color:var(--cyan);border-color:rgba(79,216,238,.5)}.tag.obs{color:var(--teal);border-color:rgba(31,181,166,.5)}
+.reg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);padding:9px 10px;border-radius:10px;font:inherit;font-size:.92rem;cursor:pointer}
+.reg:hover{background:rgba(11,79,124,.35)}.reg[aria-pressed=true]{border-color:var(--cyan);background:rgba(11,79,124,.45)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.note{font-size:.8rem;color:var(--muted)}
+.stage{position:relative;min-width:0;min-height:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}
+.legend{position:absolute;left:18px;bottom:16px;right:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;pointer-events:none}
+.bar{height:10px;width:190px;border-radius:6px;border:1px solid var(--line)}
+.legend small{color:var(--muted)}
+.hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);background:var(--glass);padding:6px 14px;border-radius:999px;border:1px solid var(--line);pointer-events:none;white-space:nowrap}
+.right h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.15;margin:4px 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem;margin:14px 0}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.risk{padding:14px;border-radius:12px;border:1px solid var(--line);margin-top:14px;font-size:.9rem}
+.risk b{display:block;font-size:1.1rem;margin-bottom:2px}
+@media (max-width:980px){
+ .app{display:flex;flex-direction:column;height:auto}
+ .stage{height:62vh;min-height:380px;order:1}.right{order:2;border-left:0;border-top:1px solid var(--line)}.left{order:3;border-right:0;border-top:1px solid var(--line)}
+ .top span{display:none}.hint{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="https://claude.ai/artifact/L374FPdqxQncLEDQsDJmLZ">Blue<i>Twin</i> AI</a><span>Digital Twin Explorer</span></header>
+<div class="app">
+  <aside class="panel left" aria-label="Layers and regions">
+    <div class="grp"><h2>Ocean layer</h2>
+      <label class="opt"><input type="radio" name="base" value="none">Plain ocean</label>
+      <label class="opt"><input type="radio" name="base" value="sst" checked>Sea surface temperature<span class="tag syn">synthetic</span></label>
+      <label class="opt"><input type="radio" name="base" value="chl">Chlorophyll<span class="tag syn">synthetic</span></label>
+    </div>
+    <div class="grp"><h2>Markers</h2>
+      <label class="opt"><input type="checkbox" id="tReef" checked>Coral reef regions<span class="tag obs">real sites</span></label>
+      <label class="opt"><input type="checkbox" id="tMpa" checked>Marine protected areas<span class="tag obs">real sites</span></label>
+    </div>
+    <div class="grp"><h2>What if the ocean warms?</h2>
+      <input type="range" id="dT" min="0" max="4" step="0.5" value="0" aria-label="Ocean warming in degrees Celsius">
+      <div class="note">Warming: <b id="dTv">+0.0 °C</b>. Shifts the temperature layer and the reef stress colours.</div>
+    </div>
+    <div class="grp"><h2>Regions</h2><div id="list"></div></div>
+    <p class="note">Land outlines are simplified. Temperature and chlorophyll are placeholder patterns until Copernicus Marine and NOAA data are connected through the backend.</p>
+  </aside>
+  <div class="stage">
+    <canvas id="gl" aria-label="Interactive 3D globe. Drag to rotate, scroll to zoom."></canvas>
+    <div class="hint">Drag to rotate · scroll to zoom · click a marker</div>
+    <div class="legend"><div class="bar" id="bar"></div><small id="lgl"></small></div>
+  </div>
+  <aside class="panel right" id="card" aria-live="polite"></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var R=[
+{id:'ct',name:'Coral Triangle',type:'reef',lat:-2,lon:125,pilot:1,text:'Spans Indonesia, the Philippines, Malaysia, Papua New Guinea, Timor-Leste and the Solomon Islands. It holds the highest diversity of shallow-water marine life on Earth, so it is the BlueTwin AI pilot region.'},
+{id:'gbr',name:'Great Barrier Reef',type:'reef',lat:-18,lon:148,text:'The largest coral reef system in the world, off Queensland, Australia. It has gone through repeated mass bleaching events since 1998.'},
+{id:'rs',name:'Red Sea',type:'reef',lat:22,lon:38,text:'Its northern corals, especially in the Gulf of Aqaba, are known for unusually high heat tolerance, which makes them a focus for reef resilience research.'},
+{id:'mar',name:'Mesoamerican Reef',type:'reef',lat:17,lon:-87.5,text:'A barrier reef system running along the coasts of Mexico, Belize, Guatemala and Honduras.'},
+{id:'mv',name:'Maldives',type:'reef',lat:4,lon:73.5,text:'A chain of coral atolls in the central Indian Ocean. Its reefs were hit by the bleaching events of 1998 and 2016.'},
+{id:'gal',name:'Galápagos Marine Reserve',type:'mpa',lat:-0.5,lon:-90.5,r:6,text:'Protected waters around Ecuador’s Galápagos Islands, where cold and warm currents meet and support unusual mixes of species.'},
+{id:'pap',name:'Papahānaumokuākea',type:'mpa',lat:25.5,lon:-171,r:9,text:'A very large marine national monument across the Northwestern Hawaiian Islands, among the biggest protected areas in the world.'},
+{id:'cha',name:'Chagos Archipelago MPA',type:'mpa',lat:-6,lon:72,r:6,text:'A marine protected area in the central Indian Ocean around the Chagos Archipelago, with extensive coral reef.'},
+{id:'ros',name:'Ross Sea Region MPA',type:'mpa',lat:-75,lon:-175,r:10,text:'An Antarctic marine protected area established by CCAMLR in 2016.'}];
+var LAND=[
+[[-168,66],[-140,70],[-95,72],[-80,68],[-62,58],[-55,50],[-66,44],[-76,35],[-81,25],[-90,29],[-97,26],[-105,22],[-117,32],[-124,40],[-125,49],[-140,60]],
+[[-97,22],[-88,16],[-80,8],[-77,0],[-81,-5],[-70,-18],[-72,-40],[-74,-52],[-66,-55],[-58,-38],[-48,-26],[-35,-7],[-50,0],[-62,10],[-78,10],[-85,12],[-95,16]],
+[[-10,36],[-9,43],[0,50],[10,55],[28,70],[70,73],[110,77],[170,70],[180,66],[160,55],[140,45],[128,35],[122,30],[120,22],[108,10],[100,2],[98,16],[90,22],[78,8],[72,20],[58,25],[48,30],[35,36],[28,38],[12,38],[-5,36]],
+[[-17,21],[-6,36],[10,37],[32,31],[43,12],[51,11],[40,-5],[40,-15],[33,-27],[19,-35],[12,-17],[9,4],[-8,4],[-17,14]],
+[[35,30],[43,13],[55,17],[59,23],[50,30]],
+[[114,-22],[122,-18],[130,-12],[142,-11],[146,-19],[153,-27],[150,-37],[140,-38],[131,-31],[115,-34]],
+[[-55,60],[-45,60],[-20,70],[-22,82],[-60,82]],
+[[-180,-72],[-60,-64],[0,-70],[90,-66],[180,-72],[180,-90],[-180,-90]],
+[[109,1],[117,7],[119,1],[116,-4],[110,-3]],
+[[131,-1],[141,-3],[150,-10],[141,-9],[135,-4]],
+[[95,5],[106,-6],[104,-6],[98,0]],
+[[44,-13],[50,-15],[47,-25],[43,-22]],
+[[130,31],[141,41],[142,45],[137,36]],
+[[-5,50],[1,52],[-3,58],[-6,55]]];
+var STOPS=[[0,[10,42,107]],[10,[27,111,176]],[20,[31,181,166]],[26,[242,214,75]],[30,[240,138,45]],[34,[217,47,47]]];
+var CHL=[[0,[6,25,46]],[.3,[11,79,124]],[.7,[31,181,166]],[1.2,[150,230,120]]];
+function ramp(S,v){if(v<=S[0][0])return S[0][1];for(var i=1;i<S.length;i++){if(v<=S[i][0]){var a=S[i-1],b=S[i],t=(v-a[0])/(b[0]-a[0]);return a[1].map(function(c,k){return c+(b[1][k]-c)*t})}}return S[S.length-1][1]}
+function css(c){return'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')'}
+function sst(lat,lon){var s=29.5-0.0075*lat*lat+2.5*Math.exp(-(Math.pow((lon-150)/42,2)+Math.pow(lat/18,2)))+1.2*Math.sin(lon*.05+lat*.08);return Math.max(-1.8,s)}
+function chl(lat,lon){var a=Math.abs(lat);return .12+.8/(1+Math.exp(-(a-38)/8))+.18*Math.max(0,Math.sin(lon*.07+lat*.2))}
+
+var W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;var cx=cv.getContext('2d');
+var base='sst',dT=0;
+function X(lon){return(lon+180)/360*W}function Y(lat){return(90-lat)/180*H}
+function drawTex(){
+  cx.fillStyle='#06192e';cx.fillRect(0,0,W,H);
+  if(base!=='none'){for(var la=-90;la<90;la+=2)for(var lo=-180;lo<180;lo+=2){
+    var c=base==='sst'?ramp(STOPS,sst(la+1,lo+1)+dT):ramp(CHL,chl(la+1,lo+1));
+    cx.fillStyle=css(c);cx.fillRect(X(lo),Y(la+2),W/180+1,H/90+1)}}
+  cx.strokeStyle='rgba(120,220,235,.12)';cx.lineWidth=1;
+  for(var g=-180;g<=180;g+=30){cx.beginPath();cx.moveTo(X(g),0);cx.lineTo(X(g),H);cx.stroke()}
+  for(var g2=-60;g2<=60;g2+=30){cx.beginPath();cx.moveTo(0,Y(g2));cx.lineTo(W,Y(g2));cx.stroke()}
+  if(document.getElementById('tMpa').checked)R.forEach(function(r){if(r.type!=='mpa')return;
+    cx.beginPath();cx.ellipse(X(r.lon),Y(r.lat),r.r/360*W,r.r/180*H,0,0,6.2832);cx.fillStyle='rgba(31,181,166,.32)';cx.fill();cx.strokeStyle='rgba(120,255,230,.9)';cx.lineWidth=2;cx.stroke()});
+  cx.fillStyle='#0c2f43';cx.strokeStyle='rgba(150,225,240,.55)';cx.lineWidth=1.5;
+  LAND.forEach(function(p){cx.beginPath();p.forEach(function(q,i){i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1]))});cx.closePath();cx.fill();cx.stroke()});
+  tex.needsUpdate=true;
+  var bar=document.getElementById('bar'),lg=document.getElementById('lgl');
+  if(base==='sst'){bar.style.display='block';bar.style.background='linear-gradient(90deg,'+STOPS.map(function(s){return css(s[1])}).join(',')+')';lg.textContent='0 to 34 °C · synthetic demonstration pattern'}
+  else if(base==='chl'){bar.style.display='block';bar.style.background='linear-gradient(90deg,'+CHL.map(function(s){return css(s[1])}).join(',')+')';lg.textContent='Low to high chlorophyll · synthetic demonstration pattern'}
+  else{bar.style.display='none';lg.textContent='Teal discs mark marine protected areas (approximate extent)'}
+}
+
+var gl=document.getElementById('gl'),ren=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=3.6;
+var tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;
+var globe=new THREE.Group();scene.add(globe);
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:tex,shininess:25,specular:0x1a4a66})));
+scene.add(new THREE.AmbientLight(0x6f9ab8,.75));var sun=new THREE.DirectionalLight(0xfff1dc,1.1);sun.position.set(-3,2,4);scene.add(sun);
+var atm=new THREE.Mesh(new THREE.SphereGeometry(1.14,64,48),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+ vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 n;void main(){float i=pow(max(.74-dot(n,vec3(0.,0.,1.)),0.),3.);gl_FragColor=vec4(.25,.78,.95,1.)*i*2.2;}'}));scene.add(atm);
+var sp=[];for(var i=0;i<700;i++){var v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(30+Math.random()*20);sp.push(v.x,v.y,v.z)}
+var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x9fd8ea,size:.08,transparent:true,opacity:.6})));
+
+function vec(lat,lon,r){var a=lat*Math.PI/180,b=lon*Math.PI/180;return new THREE.Vector3(r*Math.cos(a)*Math.cos(b),r*Math.sin(a),-r*Math.cos(a)*Math.sin(b))}
+var marks=[],hits=[globe.children[0]];
+R.forEach(function(r){var m=new THREE.Mesh(new THREE.SphereGeometry(r.pilot?.03:.021,16,12),new THREE.MeshBasicMaterial({color:0x4fd8ee}));
+  m.position.copy(vec(r.lat,r.lon,1.012));m.userData.id=r.id;
+  var h=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));h.position.copy(m.position);h.userData.id=r.id;
+  var ring=new THREE.Mesh(new THREE.RingGeometry(.03,.036,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
+  ring.position.copy(vec(r.lat,r.lon,1.013));ring.lookAt(ring.position.clone().multiplyScalar(2));
+  globe.add(m,h,ring);r.m=m;r.h=h;r.ring=ring;hits.push(h);marks.push(r)});
+
+function stress(r){var d=dT;return d<1?['Low',0x1fb5a6,'var(--teal)']:d<2?['Elevated',0xe7c45b,'var(--amber)']:['High',0xee5a4f,'var(--red)']}
+function colors(){marks.forEach(function(r){
+  if(r.type==='mpa'){r.m.material.color.set(0x7dffe6);r.ring.material.color.set(0x7dffe6)}
+  else{var s=stress(r);r.m.material.color.set(s[1]);r.ring.material.color.set(s[1])}})}
+function vis(){var a=document.getElementById('tReef').checked,b=document.getElementById('tMpa').checked;
+  marks.forEach(function(r){var on=r.type==='reef'?a:b;r.m.visible=r.ring.visible=on;r.h.visible=on})}
+
+var list=document.getElementById('list'),card=document.getElementById('card'),sel=null;
+R.forEach(function(r){var b=document.createElement('button');b.className='reg';b.setAttribute('aria-pressed','false');b.dataset.id=r.id;
+  b.innerHTML='<span class="dot" style="background:'+(r.type==='mpa'?'#7dffe6':'#4fd8ee')+'"></span>'+r.name;b.onclick=function(){select(r.id)};list.appendChild(b)});
+
+var tq=null;
+function select(id){sel=R.filter(function(r){return r.id===id})[0];
+  Array.prototype.forEach.call(list.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)});
+  tq=new THREE.Quaternion().setFromUnitVectors(vec(sel.lat,sel.lon,1),new THREE.Vector3(0,0,1));
+  card_();}
+function card_(){if(!sel)return;var r=sel,t=sst(r.lat,r.lon),k=r.type==='reef';
+  var html='<span class="tag '+(k?'obs':'obs')+'" style="margin:0">'+(k?'Coral reef region':'Marine protected area')+(r.pilot?' · pilot region':'')+'</span><h3>'+r.name+'</h3><p>'+r.text+'</p>'+
+  '<dl class="kv"><dt>Location</dt><dd>'+Math.abs(r.lat).toFixed(1)+'°'+(r.lat<0?'S':'N')+', '+Math.abs(r.lon).toFixed(1)+'°'+(r.lon<0?'W':'E')+' <span class="tag obs">approximate</span></dd>'+
+  '<dt>Surface temp</dt><dd>'+(t+dT).toFixed(1)+' °C <span class="tag syn">synthetic</span></dd>'+
+  '<dt>Observations</dt><dd>Not connected yet</dd></dl>';
+  if(k){var s=stress(r);html+='<div class="risk" style="border-color:'+s[2]+'"><b style="color:'+s[2]+'">Heat stress: '+s[0]+'</b>At +'+dT.toFixed(1)+' °C. A rule of thumb: corals often bleach about 1 °C above their usual summer maximum, and 2 °C or more sustained is severe. <span class="tag mod">illustrative, not a trained model</span></div>'}
+  else html+='<div class="risk">Protected area extent is drawn as an approximate disc. Exact boundaries will come from Protected Planet.</div>';
+  card.innerHTML=html}
+function intro_(){card.innerHTML='<h3>Pick a region</h3><p>Click a marker on the globe or choose a region on the left.</p>'}
+
+document.querySelectorAll('input[name=base]').forEach(function(e){e.onchange=function(){base=e.value;drawTex();card_()}});
+document.getElementById('tReef').onchange=function(){vis();};document.getElementById('tMpa').onchange=function(){vis();drawTex()};
+var dts=document.getElementById('dT');dts.oninput=function(){dT=+dts.value;document.getElementById('dTv').textContent='+'+dT.toFixed(1)+' °C';drawTex();colors();card_()};
+
+var drag=false,moved=0,lx=0,ly=0,rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),idle=0;
+gl.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;gl.setPointerCapture(e.pointerId);tq=null});
+gl.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  var k=.0055*cam.position.z/3.6;globe.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dx*k));globe.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),dy*k));idle=0});
+gl.addEventListener('pointerup',function(e){drag=false;if(moved<5){var b=gl.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);rc.setFromCamera(ndc,cam);
+  var h=rc.intersectObjects(hits)[0];if(h&&h.object.userData.id)select(h.object.userData.id)}});
+gl.addEventListener('wheel',function(e){e.preventDefault();cam.position.z=Math.min(6,Math.max(1.9,cam.position.z+e.deltaY*.002))},{passive:false});
+function size(){var b=gl.parentNode.getBoundingClientRect();ren.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(gl.parentNode);size();
+
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(t){requestAnimationFrame(loop);
+  if(tq){globe.quaternion.slerp(tq,.07);if(globe.quaternion.angleTo(tq)<.002)tq=null}
+  else if(!drag&&!sel&&!reduce)globe.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),.0014));
+  var p=1+.35*Math.sin(t*.003);marks.forEach(function(r){if(r.ring.visible){r.ring.scale.setScalar(p);r.ring.material.opacity=.8-.5*(p-.65)}});
+  ren.render(scene,cam)}
+drawTex();colors();vis();intro_();select('ct');loop(0);
+})();
+</script>
+</body>
+</html>

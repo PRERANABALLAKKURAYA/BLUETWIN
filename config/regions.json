@@ -1,0 +1,6 @@
+{
+  "regions": [
+    {"id": "coral-triangle", "name": "Coral Triangle (pilot analysis box)", "bbox": [115, -12, 155, 12], "pilot": true,
+     "note": "Approximate rectangular analysis box, not the official Coral Triangle boundary. Land cells are removed using GEBCO."}
+  ]
+}
